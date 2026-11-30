@@ -108,6 +108,20 @@ export type CommonConvertParameters = {
 	liquid_data?: Record<string, unknown>;
 
 	/**
+	 * Repairs text that was double-encoded before it was sent (e.g. "zamÃ³wienie" instead of "zamówienie").
+	 * Applies to html, liquid_data, header/footer, watermark text and metadata. Set to false to disable.
+	 * @default true
+	 */
+	fix_encoding?: boolean;
+
+	/**
+	 * Paid plans only. Loads the page and all its resources from fixed IP addresses
+	 * (34.156.73.72 and 34.38.243.29), so they can be allowed in a firewall.
+	 * @default false
+	 */
+	static_ip?: boolean;
+
+	/**
 	 * Token used to verify a request that is locked to a domain or specific html.
 	 */
 	secret_key?: string;
